@@ -1,0 +1,14 @@
+relationship Sales_Date
+	fromColumn: Sales.'Transaction Date'
+	toColumn: Date.Date
+
+relationship Sales_ChannelFilter
+	toCardinality: many
+	fromColumn: Sales.Channel
+	toColumn: 'Channel Filter'.Channel
+
+relationship Date_YearFilter
+	toCardinality: many
+	fromColumn: Date.Year
+	toColumn: 'Year Filter'.Year
+

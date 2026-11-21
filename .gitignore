@@ -1,0 +1,7 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# Power BI Desktop local cache/settings (machine-specific, not source)
+**/.pbi/
+*.abf

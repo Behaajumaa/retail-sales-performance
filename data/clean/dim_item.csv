@@ -1,0 +1,201 @@
+item,item_code,department,category,price_per_unit
+Beverages #01,Item_1_BEV,Grocery,Beverages,5.0
+Beverages #02,Item_2_BEV,Grocery,Beverages,6.5
+Beverages #03,Item_3_BEV,Grocery,Beverages,8.0
+Beverages #04,Item_4_BEV,Grocery,Beverages,9.5
+Beverages #05,Item_5_BEV,Grocery,Beverages,11.0
+Beverages #06,Item_6_BEV,Grocery,Beverages,12.5
+Beverages #07,Item_7_BEV,Grocery,Beverages,14.0
+Beverages #08,Item_8_BEV,Grocery,Beverages,15.5
+Beverages #09,Item_9_BEV,Grocery,Beverages,17.0
+Beverages #10,Item_10_BEV,Grocery,Beverages,18.5
+Beverages #11,Item_11_BEV,Grocery,Beverages,20.0
+Beverages #12,Item_12_BEV,Grocery,Beverages,21.5
+Beverages #13,Item_13_BEV,Grocery,Beverages,23.0
+Beverages #14,Item_14_BEV,Grocery,Beverages,24.5
+Beverages #15,Item_15_BEV,Grocery,Beverages,26.0
+Beverages #16,Item_16_BEV,Grocery,Beverages,27.5
+Beverages #17,Item_17_BEV,Grocery,Beverages,29.0
+Beverages #18,Item_18_BEV,Grocery,Beverages,30.5
+Beverages #19,Item_19_BEV,Grocery,Beverages,32.0
+Beverages #20,Item_20_BEV,Grocery,Beverages,33.5
+Beverages #21,Item_21_BEV,Grocery,Beverages,35.0
+Beverages #22,Item_22_BEV,Grocery,Beverages,36.5
+Beverages #23,Item_23_BEV,Grocery,Beverages,38.0
+Beverages #24,Item_24_BEV,Grocery,Beverages,39.5
+Beverages #25,Item_25_BEV,Grocery,Beverages,41.0
+Butchers #01,Item_1_BUT,Grocery,Butchers,5.0
+Butchers #02,Item_2_BUT,Grocery,Butchers,6.5
+Butchers #03,Item_3_BUT,Grocery,Butchers,8.0
+Butchers #04,Item_4_BUT,Grocery,Butchers,9.5
+Butchers #05,Item_5_BUT,Grocery,Butchers,11.0
+Butchers #06,Item_6_BUT,Grocery,Butchers,12.5
+Butchers #07,Item_7_BUT,Grocery,Butchers,14.0
+Butchers #08,Item_8_BUT,Grocery,Butchers,15.5
+Butchers #09,Item_9_BUT,Grocery,Butchers,17.0
+Butchers #10,Item_10_BUT,Grocery,Butchers,18.5
+Butchers #11,Item_11_BUT,Grocery,Butchers,20.0
+Butchers #12,Item_12_BUT,Grocery,Butchers,21.5
+Butchers #13,Item_13_BUT,Grocery,Butchers,23.0
+Butchers #14,Item_14_BUT,Grocery,Butchers,24.5
+Butchers #15,Item_15_BUT,Grocery,Butchers,26.0
+Butchers #16,Item_16_BUT,Grocery,Butchers,27.5
+Butchers #17,Item_17_BUT,Grocery,Butchers,29.0
+Butchers #18,Item_18_BUT,Grocery,Butchers,30.5
+Butchers #19,Item_19_BUT,Grocery,Butchers,32.0
+Butchers #20,Item_20_BUT,Grocery,Butchers,33.5
+Butchers #21,Item_21_BUT,Grocery,Butchers,35.0
+Butchers #22,Item_22_BUT,Grocery,Butchers,36.5
+Butchers #23,Item_23_BUT,Grocery,Butchers,38.0
+Butchers #24,Item_24_BUT,Grocery,Butchers,39.5
+Butchers #25,Item_25_BUT,Grocery,Butchers,41.0
+Computers #01,Item_1_CEA,Home & Tech,Computers and electric accessories,5.0
+Computers #02,Item_2_CEA,Home & Tech,Computers and electric accessories,6.5
+Computers #03,Item_3_CEA,Home & Tech,Computers and electric accessories,8.0
+Computers #04,Item_4_CEA,Home & Tech,Computers and electric accessories,9.5
+Computers #05,Item_5_CEA,Home & Tech,Computers and electric accessories,11.0
+Computers #06,Item_6_CEA,Home & Tech,Computers and electric accessories,12.5
+Computers #07,Item_7_CEA,Home & Tech,Computers and electric accessories,14.0
+Computers #08,Item_8_CEA,Home & Tech,Computers and electric accessories,15.5
+Computers #09,Item_9_CEA,Home & Tech,Computers and electric accessories,17.0
+Computers #10,Item_10_CEA,Home & Tech,Computers and electric accessories,18.5
+Computers #11,Item_11_CEA,Home & Tech,Computers and electric accessories,20.0
+Computers #12,Item_12_CEA,Home & Tech,Computers and electric accessories,21.5
+Computers #13,Item_13_CEA,Home & Tech,Computers and electric accessories,23.0
+Computers #14,Item_14_CEA,Home & Tech,Computers and electric accessories,24.5
+Computers #15,Item_15_CEA,Home & Tech,Computers and electric accessories,26.0
+Computers #16,Item_16_CEA,Home & Tech,Computers and electric accessories,27.5
+Computers #17,Item_17_CEA,Home & Tech,Computers and electric accessories,29.0
+Computers #18,Item_18_CEA,Home & Tech,Computers and electric accessories,30.5
+Computers #19,Item_19_CEA,Home & Tech,Computers and electric accessories,32.0
+Computers #20,Item_20_CEA,Home & Tech,Computers and electric accessories,33.5
+Computers #21,Item_21_CEA,Home & Tech,Computers and electric accessories,35.0
+Computers #22,Item_22_CEA,Home & Tech,Computers and electric accessories,36.5
+Computers #23,Item_23_CEA,Home & Tech,Computers and electric accessories,38.0
+Computers #24,Item_24_CEA,Home & Tech,Computers and electric accessories,39.5
+Computers #25,Item_25_CEA,Home & Tech,Computers and electric accessories,41.0
+Electric #01,Item_1_EHE,Home & Tech,Electric household essentials,5.0
+Electric #02,Item_2_EHE,Home & Tech,Electric household essentials,6.5
+Electric #03,Item_3_EHE,Home & Tech,Electric household essentials,8.0
+Electric #04,Item_4_EHE,Home & Tech,Electric household essentials,9.5
+Electric #05,Item_5_EHE,Home & Tech,Electric household essentials,11.0
+Electric #06,Item_6_EHE,Home & Tech,Electric household essentials,12.5
+Electric #07,Item_7_EHE,Home & Tech,Electric household essentials,14.0
+Electric #08,Item_8_EHE,Home & Tech,Electric household essentials,15.5
+Electric #09,Item_9_EHE,Home & Tech,Electric household essentials,17.0
+Electric #10,Item_10_EHE,Home & Tech,Electric household essentials,18.5
+Electric #11,Item_11_EHE,Home & Tech,Electric household essentials,20.0
+Electric #12,Item_12_EHE,Home & Tech,Electric household essentials,21.5
+Electric #13,Item_13_EHE,Home & Tech,Electric household essentials,23.0
+Electric #14,Item_14_EHE,Home & Tech,Electric household essentials,24.5
+Electric #15,Item_15_EHE,Home & Tech,Electric household essentials,26.0
+Electric #16,Item_16_EHE,Home & Tech,Electric household essentials,27.5
+Electric #17,Item_17_EHE,Home & Tech,Electric household essentials,29.0
+Electric #18,Item_18_EHE,Home & Tech,Electric household essentials,30.5
+Electric #19,Item_19_EHE,Home & Tech,Electric household essentials,32.0
+Electric #20,Item_20_EHE,Home & Tech,Electric household essentials,33.5
+Electric #21,Item_21_EHE,Home & Tech,Electric household essentials,35.0
+Electric #22,Item_22_EHE,Home & Tech,Electric household essentials,36.5
+Electric #23,Item_23_EHE,Home & Tech,Electric household essentials,38.0
+Electric #24,Item_24_EHE,Home & Tech,Electric household essentials,39.5
+Electric #25,Item_25_EHE,Home & Tech,Electric household essentials,41.0
+Food #01,Item_1_FOOD,Grocery,Food,5.0
+Food #02,Item_2_FOOD,Grocery,Food,6.5
+Food #03,Item_3_FOOD,Grocery,Food,8.0
+Food #04,Item_4_FOOD,Grocery,Food,9.5
+Food #05,Item_5_FOOD,Grocery,Food,11.0
+Food #06,Item_6_FOOD,Grocery,Food,12.5
+Food #07,Item_7_FOOD,Grocery,Food,14.0
+Food #08,Item_8_FOOD,Grocery,Food,15.5
+Food #09,Item_9_FOOD,Grocery,Food,17.0
+Food #10,Item_10_FOOD,Grocery,Food,18.5
+Food #11,Item_11_FOOD,Grocery,Food,20.0
+Food #12,Item_12_FOOD,Grocery,Food,21.5
+Food #13,Item_13_FOOD,Grocery,Food,23.0
+Food #14,Item_14_FOOD,Grocery,Food,24.5
+Food #15,Item_15_FOOD,Grocery,Food,26.0
+Food #16,Item_16_FOOD,Grocery,Food,27.5
+Food #17,Item_17_FOOD,Grocery,Food,29.0
+Food #18,Item_18_FOOD,Grocery,Food,30.5
+Food #19,Item_19_FOOD,Grocery,Food,32.0
+Food #20,Item_20_FOOD,Grocery,Food,33.5
+Food #21,Item_21_FOOD,Grocery,Food,35.0
+Food #22,Item_22_FOOD,Grocery,Food,36.5
+Food #23,Item_23_FOOD,Grocery,Food,38.0
+Food #24,Item_24_FOOD,Grocery,Food,39.5
+Food #25,Item_25_FOOD,Grocery,Food,41.0
+Furniture #01,Item_1_FUR,Home & Tech,Furniture,5.0
+Furniture #02,Item_2_FUR,Home & Tech,Furniture,6.5
+Furniture #03,Item_3_FUR,Home & Tech,Furniture,8.0
+Furniture #04,Item_4_FUR,Home & Tech,Furniture,9.5
+Furniture #05,Item_5_FUR,Home & Tech,Furniture,11.0
+Furniture #06,Item_6_FUR,Home & Tech,Furniture,12.5
+Furniture #07,Item_7_FUR,Home & Tech,Furniture,14.0
+Furniture #08,Item_8_FUR,Home & Tech,Furniture,15.5
+Furniture #09,Item_9_FUR,Home & Tech,Furniture,17.0
+Furniture #10,Item_10_FUR,Home & Tech,Furniture,18.5
+Furniture #11,Item_11_FUR,Home & Tech,Furniture,20.0
+Furniture #12,Item_12_FUR,Home & Tech,Furniture,21.5
+Furniture #13,Item_13_FUR,Home & Tech,Furniture,23.0
+Furniture #14,Item_14_FUR,Home & Tech,Furniture,24.5
+Furniture #15,Item_15_FUR,Home & Tech,Furniture,26.0
+Furniture #16,Item_16_FUR,Home & Tech,Furniture,27.5
+Furniture #17,Item_17_FUR,Home & Tech,Furniture,29.0
+Furniture #18,Item_18_FUR,Home & Tech,Furniture,30.5
+Furniture #19,Item_19_FUR,Home & Tech,Furniture,32.0
+Furniture #20,Item_20_FUR,Home & Tech,Furniture,33.5
+Furniture #21,Item_21_FUR,Home & Tech,Furniture,35.0
+Furniture #22,Item_22_FUR,Home & Tech,Furniture,36.5
+Furniture #23,Item_23_FUR,Home & Tech,Furniture,38.0
+Furniture #24,Item_24_FUR,Home & Tech,Furniture,39.5
+Furniture #25,Item_25_FUR,Home & Tech,Furniture,41.0
+Milk #01,Item_1_MILK,Grocery,Milk Products,5.0
+Milk #02,Item_2_MILK,Grocery,Milk Products,6.5
+Milk #03,Item_3_MILK,Grocery,Milk Products,8.0
+Milk #04,Item_4_MILK,Grocery,Milk Products,9.5
+Milk #05,Item_5_MILK,Grocery,Milk Products,11.0
+Milk #06,Item_6_MILK,Grocery,Milk Products,12.5
+Milk #07,Item_7_MILK,Grocery,Milk Products,14.0
+Milk #08,Item_8_MILK,Grocery,Milk Products,15.5
+Milk #09,Item_9_MILK,Grocery,Milk Products,17.0
+Milk #10,Item_10_MILK,Grocery,Milk Products,18.5
+Milk #11,Item_11_MILK,Grocery,Milk Products,20.0
+Milk #12,Item_12_MILK,Grocery,Milk Products,21.5
+Milk #13,Item_13_MILK,Grocery,Milk Products,23.0
+Milk #14,Item_14_MILK,Grocery,Milk Products,24.5
+Milk #15,Item_15_MILK,Grocery,Milk Products,26.0
+Milk #16,Item_16_MILK,Grocery,Milk Products,27.5
+Milk #17,Item_17_MILK,Grocery,Milk Products,29.0
+Milk #18,Item_18_MILK,Grocery,Milk Products,30.5
+Milk #19,Item_19_MILK,Grocery,Milk Products,32.0
+Milk #20,Item_20_MILK,Grocery,Milk Products,33.5
+Milk #21,Item_21_MILK,Grocery,Milk Products,35.0
+Milk #22,Item_22_MILK,Grocery,Milk Products,36.5
+Milk #23,Item_23_MILK,Grocery,Milk Products,38.0
+Milk #24,Item_24_MILK,Grocery,Milk Products,39.5
+Milk #25,Item_25_MILK,Grocery,Milk Products,41.0
+Patisserie #01,Item_1_PAT,Grocery,Patisserie,5.0
+Patisserie #02,Item_2_PAT,Grocery,Patisserie,6.5
+Patisserie #03,Item_3_PAT,Grocery,Patisserie,8.0
+Patisserie #04,Item_4_PAT,Grocery,Patisserie,9.5
+Patisserie #05,Item_5_PAT,Grocery,Patisserie,11.0
+Patisserie #06,Item_6_PAT,Grocery,Patisserie,12.5
+Patisserie #07,Item_7_PAT,Grocery,Patisserie,14.0
+Patisserie #08,Item_8_PAT,Grocery,Patisserie,15.5
+Patisserie #09,Item_9_PAT,Grocery,Patisserie,17.0
+Patisserie #10,Item_10_PAT,Grocery,Patisserie,18.5
+Patisserie #11,Item_11_PAT,Grocery,Patisserie,20.0
+Patisserie #12,Item_12_PAT,Grocery,Patisserie,21.5
+Patisserie #13,Item_13_PAT,Grocery,Patisserie,23.0
+Patisserie #14,Item_14_PAT,Grocery,Patisserie,24.5
+Patisserie #15,Item_15_PAT,Grocery,Patisserie,26.0
+Patisserie #16,Item_16_PAT,Grocery,Patisserie,27.5
+Patisserie #17,Item_17_PAT,Grocery,Patisserie,29.0
+Patisserie #18,Item_18_PAT,Grocery,Patisserie,30.5
+Patisserie #19,Item_19_PAT,Grocery,Patisserie,32.0
+Patisserie #20,Item_20_PAT,Grocery,Patisserie,33.5
+Patisserie #21,Item_21_PAT,Grocery,Patisserie,35.0
+Patisserie #22,Item_22_PAT,Grocery,Patisserie,36.5
+Patisserie #23,Item_23_PAT,Grocery,Patisserie,38.0
+Patisserie #24,Item_24_PAT,Grocery,Patisserie,39.5
+Patisserie #25,Item_25_PAT,Grocery,Patisserie,41.0

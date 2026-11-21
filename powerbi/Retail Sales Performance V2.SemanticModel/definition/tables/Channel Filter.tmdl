@@ -1,0 +1,27 @@
+table 'Channel Filter'
+	lineageTag: fd77f054-30ce-4dcb-905e-4ba92241dd2b
+
+	column Option
+		dataType: string
+		lineageTag: f0e0aac1-b84f-4f78-9cdd-d1694f04a14a
+		summarizeBy: none
+		sourceColumn: [Option]
+		sortByColumn: Sort
+
+	column Channel
+		dataType: string
+		lineageTag: dfc2319c-2d17-4daf-8530-395c269a3dc7
+		summarizeBy: none
+		sourceColumn: [Channel]
+
+	column Sort
+		dataType: int64
+		isHidden
+		lineageTag: 888af5ea-35fb-42fe-9fd7-e2b968be1132
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+	partition 'Channel Filter' = calculated
+		mode: import
+		source = DATATABLE("Option", STRING, "Channel", STRING, "Sort", INTEGER, {{"All", "Online", 0}, {"All", "In-store", 0}, {"Online", "Online", 1}, {"In-store", "In-store", 2}})
+

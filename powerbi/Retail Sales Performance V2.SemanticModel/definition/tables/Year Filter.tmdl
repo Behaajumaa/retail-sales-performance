@@ -1,0 +1,28 @@
+table 'Year Filter'
+	lineageTag: 77ccbce7-2643-46e3-8474-eaa4547e020f
+
+	column Option
+		dataType: string
+		lineageTag: 1035a550-de72-4db3-8b55-5c95f300aca3
+		summarizeBy: none
+		sourceColumn: [Option]
+		sortByColumn: Sort
+
+	column Year
+		dataType: int64
+		isHidden
+		lineageTag: 882f1073-462a-4932-8bdd-79aaa565cbe4
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column Sort
+		dataType: int64
+		isHidden
+		lineageTag: 3b5a1f55-c40b-48b0-91b1-f6ce44fdfbee
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+	partition 'Year Filter' = calculated
+		mode: import
+		source = DATATABLE("Option", STRING, "Year", INTEGER, "Sort", INTEGER, {{"All", 2022, 0}, {"All", 2023, 0}, {"All", 2024, 0}, {"All", 2025, 0}, {"2022", 2022, 1}, {"2023", 2023, 2}, {"2024", 2024, 3}, {"2025", 2025, 4}})
+

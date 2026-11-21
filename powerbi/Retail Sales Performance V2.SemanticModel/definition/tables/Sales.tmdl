@@ -1,0 +1,214 @@
+table Sales
+	lineageTag: 13e2179f-1a73-4845-b051-dde2bbd8db01
+
+	measure 'Total Revenue' = SUM(Sales[Total Spent])
+		formatString: \$#,0
+		displayFolder: Core
+		lineageTag: d03a278b-4c45-47f0-94e5-6b5128462d63
+
+	measure Transactions = COUNTROWS(Sales)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 274e2495-e04a-4a64-b29f-2e689f581800
+
+	measure 'Avg Order Value' = DIVIDE([Total Revenue], [Transactions])
+		formatString: \$#,0.00
+		displayFolder: Core
+		lineageTag: a5916bb9-b1a4-4cbb-85e3-e812e16b7093
+
+	measure 'Units Sold' = SUM(Sales[Quantity])
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 55045b50-b4cd-4fd7-bbf2-55f39fa92124
+
+	measure 'Avg Units per Order' = DIVIDE([Units Sold], [Transactions])
+		formatString: 0.0
+		displayFolder: Core
+		lineageTag: 153a71e1-9058-4030-96a8-cf5390947eff
+
+	measure Customers = DISTINCTCOUNT(Sales[Customer ID])
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 61f0d857-b10c-44a0-b784-c131c1f7f7b3
+
+	measure 'Revenue (Complete Months)' = CALCULATE([Total Revenue], KEEPFILTERS(Sales[Is Complete Month] = TRUE()))
+		formatString: #,0
+		displayFolder: Trend
+		lineageTag: a1955f53-a38a-49a0-85c6-aef957c9110c
+
+	measure 'Revenue PY' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Date'[Date]), REMOVEFILTERS('Year Filter'))
+		formatString: \$#,0
+		displayFolder: Trend
+		lineageTag: c183b2a5-64bb-4c53-8bb5-9adf772433ca
+
+	measure 'Revenue YoY %' = VAR cur = [Total Revenue] VAR py = [Revenue PY] RETURN IF(NOT ISBLANK(py), DIVIDE(cur - py, py))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Trend
+		lineageTag: 41a06ac3-f491-4e41-9e0a-30b26cc89337
+
+	measure 'Revenue Share %' = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED(Sales)))
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: ab8c4a80-f547-4ca0-af20-71220df72d10
+
+	measure 'Discounted Revenue %' = DIVIDE(CALCULATE([Total Revenue], Sales[Discount Applied] = "Yes"), [Total Revenue])
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: d95b442a-872a-42c4-a9d6-7a251af1f012
+
+	measure 'Last Full Year' = VAR vLastDate = CALCULATE(MAX(Sales[Transaction Date]), REMOVEFILTERS()) VAR lastFull = YEAR(vLastDate) - IF(MONTH(vLastDate) = 12 && DAY(vLastDate) = 31, 0, 1) RETURN MIN(MAX('Date'[Year]), lastFull)
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: 39aed9af-2d7f-45f5-aaf4-b8b05a1616a3
+
+	measure 'Delta Revenue' = VAR yr = [Last Full Year] VAR cur = CALCULATE([Total Revenue], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr) VAR py = CALCULATE([Total Revenue], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr - 1) RETURN IF(ISBLANK(cur) || ISBLANK(py), yr & " · first year", FORMAT(DIVIDE(cur - py, py), "▲ 0.0%;▼ 0.0%") & " vs " & (yr - 1))
+		displayFolder: KPI
+		lineageTag: 12616fd8-47ed-4757-9b05-1d953f5e2991
+
+	measure 'Delta Transactions' = VAR yr = [Last Full Year] VAR cur = CALCULATE([Transactions], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr) VAR py = CALCULATE([Transactions], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr - 1) RETURN IF(ISBLANK(cur) || ISBLANK(py), yr & " · first year", FORMAT(DIVIDE(cur - py, py), "▲ 0.0%;▼ 0.0%") & " vs " & (yr - 1))
+		displayFolder: KPI
+		lineageTag: 320ad23e-2067-4540-ad8e-56dcfa8dbab1
+
+	measure 'Delta AOV' = VAR yr = [Last Full Year] VAR cur = CALCULATE([Avg Order Value], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr) VAR py = CALCULATE([Avg Order Value], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr - 1) RETURN IF(ISBLANK(cur) || ISBLANK(py), yr & " · first year", FORMAT(DIVIDE(cur - py, py), "▲ 0.0%;▼ 0.0%") & " vs " & (yr - 1))
+		displayFolder: KPI
+		lineageTag: 6e9bbe23-eddd-4b67-881b-aacaccb0fd24
+
+	measure 'Delta Units' = VAR yr = [Last Full Year] VAR cur = CALCULATE([Units Sold], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr) VAR py = CALCULATE([Units Sold], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr - 1) RETURN IF(ISBLANK(cur) || ISBLANK(py), yr & " · first year", FORMAT(DIVIDE(cur - py, py), "▲ 0.0%;▼ 0.0%") & " vs " & (yr - 1))
+		displayFolder: KPI
+		lineageTag: ace09c3b-3ed4-4bdc-9c32-b0310c760136
+
+	measure 'Title Trend' = VAR yr = [Last Full Year] VAR cur = CALCULATE([Total Revenue], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr) VAR py = CALCULATE([Total Revenue], REMOVEFILTERS('Date'), REMOVEFILTERS('Year Filter'), 'Date'[Year] = yr - 1) RETURN "Monthly revenue · " & IF(ISBLANK(py), yr & " total " & FORMAT(cur / 1000, "$#,0") & "K", yr & " closed " & FORMAT(DIVIDE(cur - py, py), "+0.0%;-0.0%") & " vs " & (yr - 1))
+		displayFolder: Titles
+		lineageTag: d7326ed3-9dc7-438d-be5a-d7ddc0d8d419
+
+	measure 'Title Category' = VAR t = TOPN(1, VALUES(Sales[Category]), [Total Revenue]) VAR topName = MAXX(t, Sales[Category]) VAR topRev = MAXX(t, [Total Revenue]) VAR lowRev = MINX(VALUES(Sales[Category]), [Total Revenue]) RETURN topName & " leads at " & FORMAT(topRev / 1000, "$#,0") & "K · gap to lowest " & FORMAT(DIVIDE(topRev - lowRev, lowRev), "0%")
+		displayFolder: Titles
+		lineageTag: ae2c638c-d7ba-4ccc-96b9-6e8f352f36ce
+
+	measure 'Title Basket' = VAR r = CALCULATE([Total Revenue], Sales[Basket Size] = "Large (8-10)") VAR n = CALCULATE([Transactions], Sales[Basket Size] = "Large (8-10)") VAR rt = CALCULATE([Total Revenue], REMOVEFILTERS(Sales[Basket Size])) VAR nt = CALCULATE([Transactions], REMOVEFILTERS(Sales[Basket Size])) RETURN "Large baskets: " & FORMAT(DIVIDE(n, nt), "0%") & " of orders → " & FORMAT(DIVIDE(r, rt), "0%") & " of revenue"
+		displayFolder: Titles
+		lineageTag: f0f9cb05-0098-40ad-a5bd-d62427e87fb4
+
+	measure 'Title Price' = VAR r = CALCULATE([Total Revenue], Sales[Price Band] = "Premium (30+)") VAR n = CALCULATE([Transactions], Sales[Price Band] = "Premium (30+)") VAR rt = CALCULATE([Total Revenue], REMOVEFILTERS(Sales[Price Band])) VAR nt = CALCULATE([Transactions], REMOVEFILTERS(Sales[Price Band])) RETURN "Premium items: " & FORMAT(DIVIDE(n, nt), "0%") & " of orders → " & FORMAT(DIVIDE(r, rt), "0%") & " of revenue"
+		displayFolder: Titles
+		lineageTag: 5895cc78-e96f-464e-af9b-eee4fe712e14
+
+	measure 'Title Channel' = VAR o = DIVIDE(CALCULATE([Total Revenue], Sales[Channel] = "Online"), CALCULATE([Total Revenue], REMOVEFILTERS(Sales[Channel]), REMOVEFILTERS('Channel Filter'))) RETURN IF(o >= 0.5, "Online leads: ", "In-store leads: ") & FORMAT(MAX(o, 1 - o), "0%") & " of revenue"
+		displayFolder: Titles
+		lineageTag: 8193fc5b-f29b-4050-96aa-6eb1c87aba06
+
+	measure 'KPI Revenue' = FORMAT([Total Revenue] / 1000000, "$0.00") & "M"
+		displayFolder: KPI
+		lineageTag: 7d7e6a2d-3802-4c0b-9f4c-45ed56396cb5
+
+	column 'Transaction ID'
+		dataType: string
+		lineageTag: b11641ed-9cf0-4565-8e55-d1dd18c299f7
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+	column 'Transaction Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 6b1c51b5-db11-49fe-9f0a-b9200b6c5354
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: a7d4b9db-04b3-45c9-b182-77f53a69c90b
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column Department
+		dataType: string
+		lineageTag: 458b85ca-9e87-474e-b2a7-e0d059f41894
+		summarizeBy: none
+		sourceColumn: department
+
+	column Category
+		dataType: string
+		lineageTag: 735b535a-e97a-43ce-8172-e41828aba307
+		summarizeBy: none
+		sourceColumn: category
+
+	column Item
+		dataType: string
+		lineageTag: 802ee764-4489-4834-993a-721dd52d3704
+		summarizeBy: none
+		sourceColumn: item
+
+	column 'Item Code'
+		dataType: string
+		lineageTag: 3f1947a9-310d-447c-a409-d2be38bed02b
+		summarizeBy: none
+		sourceColumn: item_code
+
+	column 'Price Per Unit'
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 07d5a41e-b5ed-4346-a710-c6e8abada9c7
+		summarizeBy: none
+		sourceColumn: price_per_unit
+
+	column 'Price Band'
+		dataType: string
+		lineageTag: 170072f9-ebb0-43d1-965d-1a5b55d78c93
+		summarizeBy: none
+		sourceColumn: price_band
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 42bb0493-7411-4562-a06a-f56f3b208558
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column 'Basket Size'
+		dataType: string
+		lineageTag: 0e09acea-3b40-43b0-b80f-da5dc212b2e6
+		summarizeBy: none
+		sourceColumn: basket_size
+
+	column 'Total Spent'
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 1375ed7d-f9f4-4a85-b9b6-42fe87d28f0b
+		summarizeBy: sum
+		sourceColumn: total_spent
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: 9d3f5516-0793-468b-8146-9a8d6985ab6e
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	column Channel
+		dataType: string
+		lineageTag: 241b6748-eb3a-422e-b8bd-ea6dfeb5c17d
+		summarizeBy: none
+		sourceColumn: location
+
+	column 'Discount Applied'
+		dataType: string
+		lineageTag: 38c1b737-c3ab-4f76-9abc-b7f789cf2881
+		summarizeBy: none
+		sourceColumn: discount_applied
+
+	column 'Is Complete Month'
+		dataType: boolean
+		lineageTag: 4ca688ba-50fe-4a04-9dee-2e7d706abf46
+		summarizeBy: none
+		sourceColumn: is_complete_month
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Desktop\Data Analysis Projects\01_Retail_Sales_Performance\data\clean\fact_sales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"transaction_id", "transaction_date", "customer_id", "department", "category", "item", "item_code", "price_per_unit", "price_band", "quantity", "basket_size", "total_spent", "payment_method", "location", "discount_applied", "is_complete_month"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"transaction_id", type text}, {"transaction_date", type date}, {"customer_id", type text}, {"department", type text}, {"category", type text}, {"item", type text}, {"item_code", type text}, {"price_per_unit", type number}, {"price_band", type text}, {"quantity", Int64.Type}, {"basket_size", type text}, {"total_spent", type number}, {"payment_method", type text}, {"location", type text}, {"discount_applied", type text}, {"is_complete_month", type logical}}, "en-US")
+				in
+				    Typed
+

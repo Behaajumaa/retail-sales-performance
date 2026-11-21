@@ -1,0 +1,69 @@
+{
+  "name": "Navy Teal v4",
+  "dataColors": [
+    "#071B2B",
+    "#167D8D",
+    "#B9E4E8",
+    "#5E6B76",
+    "#0D4F5C",
+    "#7FC4CC",
+    "#E4E8EA",
+    "#2E4A5F"
+  ],
+  "foreground": "#0F1E2B",
+  "foregroundNeutralSecondary": "#5E6B76",
+  "background": "#FFFFFF",
+  "backgroundLight": "#EEEEEE",
+  "tableAccent": "#071B2B",
+  "good": "#167D8D",
+  "bad": "#B5543C",
+  "neutral": "#B9E4E8",
+  "textClasses": {
+    "callout": {
+      "fontSize": 20,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F1E2B"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#5E6B76"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

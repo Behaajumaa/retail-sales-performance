@@ -1,0 +1,74 @@
+table Date
+	lineageTag: 581ffd4d-45fd-47e9-9f9f-cd53398f0300
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 324d12b8-8da8-48bf-99ff-001a118f4020
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 89c37841-5b5a-40b3-8025-afb32e0e4bfc
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 6a8f6348-487a-48f2-847c-5ea2c0a081bd
+		summarizeBy: none
+		sourceColumn: Month Start
+
+	column Month
+		dataType: string
+		lineageTag: 4bd45406-507d-41f2-a97d-bd9b9de809cf
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Key'
+
+	column 'Month Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a7c096ac-c4c3-4a3d-81f4-72a747f7bc9c
+		summarizeBy: none
+		sourceColumn: Month Key
+
+	column Weekday
+		dataType: string
+		lineageTag: 273013e6-759b-4aaf-98d3-26ac18b8201d
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: 'Weekday No'
+
+	column 'Weekday No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6bfd1b54-cd19-4b31-8f47-40898fb33487
+		summarizeBy: none
+		sourceColumn: Weekday No
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Start = #date(2022, 1, 1),
+				    Days = Duration.Days(#date(2025, 1, 31) - Start) + 1,
+				    Dates = List.Dates(Start, Days, #duration(1, 0, 0, 0)),
+				    T = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    Typed = Table.TransformColumnTypes(T, {{"Date", type date}}),
+				    Year = Table.AddColumn(Typed, "Year", each Date.Year([Date]), Int64.Type),
+				    MonthStart = Table.AddColumn(Year, "Month Start", each Date.StartOfMonth([Date]), type date),
+				    Month = Table.AddColumn(MonthStart, "Month", each Date.ToText([Date], "MMM yyyy", "en-US"), type text),
+				    MonthKey = Table.AddColumn(Month, "Month Key", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    Weekday = Table.AddColumn(MonthKey, "Weekday", each Date.DayOfWeekName([Date], "en-US"), type text),
+				    WeekdayNo = Table.AddColumn(Weekday, "Weekday No", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type)
+				in
+				    WeekdayNo
+

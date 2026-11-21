@@ -1,0 +1,96 @@
+{
+  "name": "Navy Teal Glass",
+  "dataColors": [
+    "#B9E4E8",
+    "#EEEEEE",
+    "#167D8D",
+    "#7FC4CC",
+    "#0D4F5C",
+    "#5E7F8F",
+    "#E4E8EA",
+    "#2E4A5F"
+  ],
+  "foreground": "#FFFFFF",
+  "foregroundNeutralSecondary": "#9FC9CF",
+  "background": "#071B2B",
+  "backgroundLight": "#0F2D45",
+  "tableAccent": "#B9E4E8",
+  "good": "#B9E4E8",
+  "bad": "#E8A08C",
+  "neutral": "#9FC9CF",
+  "textClasses": {
+    "callout": {
+      "fontSize": 20,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#CFE7EA"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#CFE7EA"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#CFE7EA"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Forest Market v2",
+  "dataColors": [
+    "#15370D",
+    "#728E6D",
+    "#E5CD82",
+    "#B9C7AE",
+    "#3E5B37",
+    "#C9B26A",
+    "#FFF2B4",
+    "#6B7466"
+  ],
+  "foreground": "#1C2618",
+  "foregroundNeutralSecondary": "#6B7466",
+  "background": "#FFFFFF",
+  "backgroundLight": "#EEF1EA",
+  "tableAccent": "#15370D",
+  "good": "#3E5B37",
+  "bad": "#B5543C",
+  "neutral": "#E5CD82",
+  "textClasses": {
+    "callout": {
+      "fontSize": 20,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#15370D"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C2618"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#6B7466"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}
