@@ -1,3 +1,5 @@
+<img src="brand/header.webp" width="100%" alt="Retail sales performance: large baskets bring in half the revenue. 49% of revenue comes from large baskets, 30% of all orders.">
+
 # Project 01 — Retail Sales Performance
 
 ![Dashboard design v2](design/p01v2_mockup.png)
@@ -64,3 +66,9 @@ scripts       clean_retail_sales.py, build_dashboard_svg.py, build_pbip.py
 design        mockup + background (PNG/SVG)
 powerbi       PBIP project
 ```
+
+---
+
+<a href="https://behaajumaa.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/mark-dark.svg"><img src="brand/mark-light.svg" width="28" alt="Behaa Jumaa logo"></picture></a>
+
+**Behaa Jumaa**, data analyst. [Portfolio](https://behaajumaa.github.io/) · [LinkedIn](https://www.linkedin.com/in/behaa-jumaa/) · [More projects](https://github.com/Behaajumaa)
